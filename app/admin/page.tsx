@@ -1,4 +1,4 @@
-import { getSql } from "@/lib/db";
+import { getReadySql } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -25,7 +25,7 @@ export default async function AdminPage({
   let rows: any[] = [];
   let dbError: string | null = null;
   try {
-    const sql = getSql();
+    const sql = await getReadySql();
     rows = await sql`
       select id, first_name, email, city, age, source, created_at
       from waitlist

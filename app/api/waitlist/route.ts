@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSql } from "@/lib/db";
+import { getReadySql } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const sql = getSql();
+    const sql = await getReadySql();
     const rows = await sql`
       insert into waitlist (first_name, email, city, age, source)
       values (${firstName}, ${email}, ${city}, ${age}, ${source})
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
 // GET /api/waitlist  → nombre d'inscrits (pour la preuve sociale)
 export async function GET() {
   try {
-    const sql = getSql();
+    const sql = await getReadySql();
     const rows = await sql`select count(*)::int as count from waitlist`;
     return NextResponse.json({ count: rows[0]?.count ?? 0 });
   } catch {

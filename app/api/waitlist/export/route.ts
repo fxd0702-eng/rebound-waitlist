@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSql } from "@/lib/db";
+import { getReadySql } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   }
 
   try {
-    const sql = getSql();
+    const sql = await getReadySql();
     const rows = await sql`
       select id, first_name, email, city, age, source, created_at
       from waitlist
